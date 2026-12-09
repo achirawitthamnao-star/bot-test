@@ -18,7 +18,7 @@ from groq import Groq
 from bot_persistence import load_document, save_document
 from command_sync import ApplicationCommandSync
 try:
-    from keep_alive import keep_alive, set_readiness_check
+    from keep_alive import keep_alive, set_readiness_check, set_dashboard_data_provider
 except ImportError:
     def keep_alive():
         """No-op when keep_alive.py is not present (e.g. not running on Replit)."""
@@ -26,6 +26,9 @@ except ImportError:
 
     def set_readiness_check(check):
         """No-op when the optional health server is unavailable."""
+        pass
+    def set_dashboard_data_provider(provider):
+        """No-op when the optional dashboard server is unavailable."""
         pass
 keep_alive()
 
@@ -900,6 +903,26 @@ class RelationshipBot(commands.Bot):
 
 bot = RelationshipBot(command_prefix="!", intents=intents)
 set_readiness_check(bot.is_ready)
+_dashboard_started_at = time.time()
+
+
+def _dashboard_metrics() -> dict:
+    guilds = sorted(bot.guilds, key=lambda guild: guild.name.casefold())
+    return {
+        "discord_connected": bot.is_ready(),
+        "bot_name": str(bot.user) if bot.user else None,
+        "guild_count": len(guilds),
+        "member_count": sum(guild.member_count or len(guild.members) for guild in guilds),
+        "latency_ms": round(bot.latency * 1000, 1) if bot.is_ready() else None,
+        "uptime_seconds": max(0, int(time.time() - _dashboard_started_at)),
+        "guilds": [
+            {"id": str(guild.id), "name": guild.name, "member_count": guild.member_count or len(guild.members)}
+            for guild in guilds[:100]
+        ],
+    }
+
+
+set_dashboard_data_provider(_dashboard_metrics)
 leveling_system = LevelingSystem(bot, CONFIG_FILE)
 leveling_system.register()
 

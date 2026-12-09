@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>Bot Control Center</title>
+  <link rel="stylesheet" href="/dashboard/style.css">
+</head>
+<body>
+  <main id="loginView" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-mark">B</div>
+      <p class="eyebrow">BOT CONTROL CENTER</p>
+      <h1>ยินดีต้อนรับกลับ</h1>
+      <p class="muted">ลงชื่อเข้าใช้เพื่อดูสถานะ Discord Bot ของคุณ</p>
+      <form id="loginForm">
+        <label for="password">Dashboard password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+        <button class="primary" type="submit">เข้าสู่ระบบ <span>→</span></button>
+        <p id="loginError" class="error" role="alert"></p>
+      </form>
+      <p class="footnote">Private access · Session protected</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">B</div><div><strong>Bot Control</strong><small>CONTROL CENTER</small></div></div>
+      <nav><a class="nav-link active" href="#overview"><span>◫</span> Overview</a><a class="nav-link" href="#servers"><span>▦</span> Servers</a></nav>
+      <div class="sidebar-bottom"><div class="secure"><span class="secure-dot"></span><div><b>Secure session</b><small>Private dashboard</small></div></div><button id="logoutBtn" class="logout">ออกจากระบบ ↗</button></div>
+    </aside>
+    <section class="main-panel">
+      <header class="topbar"><div><p class="eyebrow">WORKSPACE / OVERVIEW</p><h1>ภาพรวมบอท</h1></div><div class="top-actions"><span id="lastUpdated" class="muted">กำลังโหลด...</span><button id="refreshBtn" class="refresh">↻ <span>รีเฟรช</span></button></div></header>
+      <section class="welcome"><div><p class="eyebrow">YOUR DISCORD INFRASTRUCTURE</p><h2>ทุกอย่างทำงานเป็นระบบ</h2><p>ติดตามสถานะและภาพรวมของบอทได้จากหน้าเดียว</p></div><div class="orb">⌘</div></section>
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>สถานะบอท</span><span class="stat-icon green">●</span></div><strong id="botStatus">—</strong><small id="botIdentity">รอข้อมูลจากบอท</small></article>
+        <article class="stat-card"><div class="stat-head"><span>เซิร์ฟเวอร์</span><span class="stat-icon violet">▦</span></div><strong id="guildCount">—</strong><small>Discord servers</small></article>
+        <article class="stat-card"><div class="stat-head"><span>สมาชิกโดยรวม</span><span class="stat-icon blue">♙</span></div><strong id="memberCount">—</strong><small>รวมทุกเซิร์ฟเวอร์</small></article>
+        <article class="stat-card"><div class="stat-head"><span>Gateway latency</span><span class="stat-icon amber">⌁</span></div><strong id="latency">—</strong><small>Discord heartbeat</small></article>
+      </section>
+      <section class="content-grid">
+        <article class="panel-card"><div class="panel-title"><div><p class="eyebrow">LIVE MONITOR</p><h3>การเชื่อมต่อ</h3></div><span id="connectionPill" class="pill">กำลังตรวจสอบ</span></div><div class="connection-row"><div class="connection-symbol">⌘</div><div><b>Discord Gateway</b><small id="gatewayText">กำลังตรวจสอบการเชื่อมต่อ...</small></div><span id="gatewayDot" class="connection-dot"></span></div><div class="connection-row"><div class="connection-symbol purple">⌗</div><div><b>Bot process</b><small id="uptimeText">—</small></div><span class="connection-dot online"></span></div><div class="panel-note">หน้านี้เป็นโหมดดูสถานะเท่านั้น การสั่งเริ่ม/หยุดบอทจะเพิ่มในขั้นตอนถัดไปหลังจัดการระบบสิทธิ์และโฮสต์</div></article>
+        <article class="panel-card"><div class="panel-title"><div><p class="eyebrow">SERVER LIST</p><h3>เซิร์ฟเวอร์ที่บอทอยู่</h3></div><span class="count" id="serverCount">0</span></div><div id="serverList" class="server-list"><div class="empty">ยังไม่มีข้อมูลเซิร์ฟเวอร์</div></div></article>
+      </section>
+      <footer>Bot Control Center <span>·</span> Private administration interface</footer>
+    </section>
+  </div>
+  <script src="/dashboard/app.js" defer></script>
+</body>
+</html>

@@ -27,6 +27,7 @@ except ImportError:
     def set_readiness_check(check):
         """No-op when the optional health server is unavailable."""
         pass
+
     def set_dashboard_data_provider(provider):
         """No-op when the optional dashboard server is unavailable."""
         pass

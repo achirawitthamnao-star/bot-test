@@ -4,6 +4,7 @@ import secrets
 import time
 from collections import defaultdict, deque
 from pathlib import Path
+from datetime import timedelta
 from threading import Lock, Thread
 
 from flask import Flask, jsonify, request, send_from_directory, session
@@ -14,7 +15,7 @@ app.config.update(
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Strict",
     SESSION_COOKIE_SECURE=os.environ.get("DASHBOARD_COOKIE_SECURE", "true").lower() == "true",
-    PERMANENT_SESSION_LIFETIME=60 * 60 * 12,
+    PERMANENT_SESSION_LIFETIME=timedelta(hours=12),
 )
 _readiness_check = None
 _dashboard_data_provider = None
@@ -59,7 +60,7 @@ def set_dashboard_data_provider(provider):
 
 
 def _dashboard_enabled():
-    return bool(os.environ.get("DASHBOARD_PASSWORD"))
+    return bool(os.environ.get("DASHBOARD_PASSWORD") and os.environ.get("DASHBOARD_SESSION_SECRET"))
 
 
 def _csrf_valid():

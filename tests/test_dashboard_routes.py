@@ -21,7 +21,7 @@ class DashboardRouteTests(unittest.TestCase):
         )
         self.env.start()
         self.addCleanup(self.env.stop)
-        keep_alive.app.config.update(TESTING=True, SECRET_KEY="test-session-secret")
+        keep_alive.app.config.update(TESTING=True, SECRET_KEY="test-session-secret", SESSION_COOKIE_SECURE=False)
         keep_alive.set_dashboard_data_provider(
             lambda: {
                 "discord_connected": True,

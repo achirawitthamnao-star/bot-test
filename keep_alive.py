@@ -85,7 +85,7 @@ def _login_rate_limited(ip):
 @app.route("/dashboard")
 def dashboard():
     if not _dashboard_enabled():
-        return "Dashboard is disabled. Configure DASHBOARD_PASSWORD.", 404
+        return "Dashboard is disabled. Configure DASHBOARD_PASSWORD and DASHBOARD_SESSION_SECRET.", 404
     return send_from_directory(DASHBOARD_DIR, "index.html")
 
 

@@ -15,6 +15,7 @@ class DashboardRouteTests(unittest.TestCase):
             os.environ,
             {
                 "DASHBOARD_PASSWORD": "test-dashboard-password",
+                "DASHBOARD_SESSION_SECRET": "test-session-secret",
                 "DASHBOARD_COOKIE_SECURE": "false",
             },
         )
@@ -77,7 +78,7 @@ class DashboardRouteTests(unittest.TestCase):
         self.assertEqual(response.get_json()["guilds"][0]["name"], "Test server")
 
     def test_dashboard_is_disabled_without_password(self):
-        with patch.dict(os.environ, {"DASHBOARD_PASSWORD": ""}):
+        with patch.dict(os.environ, {"DASHBOARD_PASSWORD": "", "DASHBOARD_SESSION_SECRET": "test-session-secret"}):
             response = self.client.get("/dashboard")
         self.assertEqual(response.status_code, 404)
 
